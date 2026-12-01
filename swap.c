@@ -1,17 +1,16 @@
-
 #include <stdio.h>
 
-void badswap(int a, int b)
+struct Student
 {
-    int temp;
-    temp = a;
-    a = b;
-    b = temp;
-}
+    char name[50];
+    int roll;
+    float marks;
+};
 
-void swap(int *a, int *b)
+void swapStudents(struct Student *a, struct Student *b)
 {
-    int temp;
+    struct Student temp;
+
     temp = *a;
     *a = *b;
     *b = temp;
@@ -19,16 +18,23 @@ void swap(int *a, int *b)
 
 int main()
 {
-    int x = 10, y = 20;
+    struct Student s1, s2;
 
-    printf("Before badswap: x = %d, y = %d\n", x, y);
-    badswap(x, y);
-    printf("After badswap:  x = %d, y = %d\n", x, y);
+    printf("Enter first student (name roll marks): ");
+    scanf("%49s %d %f", s1.name, &s1.roll, &s1.marks);
 
-    printf("\nBefore swap: x = %d, y = %d\n", x, y);
-    swap(&x, &y);
-    printf("After swap:  x = %d, y = %d\n", x, y);
+    printf("Enter second student (name roll marks): ");
+    scanf("%49s %d %f", s2.name, &s2.roll, &s2.marks);
+
+    printf("\nBefore swapping:\n");
+    printf("%s %d %.1f\n", s1.name, s1.roll, s1.marks);
+    printf("%s %d %.1f\n", s2.name, s2.roll, s2.marks);
+
+    swapStudents(&s1, &s2);
+
+    printf("\nAfter swapping:\n");
+    printf("%s %d %.1f\n", s1.name, s1.roll, s1.marks);
+    printf("%s %d %.1f\n", s2.name, s2.roll, s2.marks);
 
     return 0;
 }
-```
